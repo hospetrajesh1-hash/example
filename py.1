@@ -1,0 +1,51 @@
+import time
+class stack:
+    items=[];
+    def init(self):
+        self.items = []
+    def isEmpty(self):
+        return self.items ==[]
+    def push(self,item):
+        self.items.append(item)
+    def pop(self):
+        return self.items.pop()
+    def peek(self):
+        return self.items[len(self.items) - 1]
+    def size(self):
+        return len(self.items)
+    def display(self):
+        return (self.items)
+s=stack();
+start=time.time()
+MAX_SIZE=5;
+while True:
+        print("stack operations")
+        ch=int(input("\n1.push() \n2.pop() \n3.display \n4.Top pop \n5.exit \nmake your choice"))
+        if ch==1:
+            if s.size()== MAX_SIZE:
+                print("Stack overflown")
+            else:
+                val=input("Enter the value to be pushed")
+                s.push(val)
+        elif ch ==2:
+            if s.isEmpty():
+                print("stack Underflow")
+            else:
+                print("popped item is",s.pop());
+        elif ch==3:
+            if s.isEmpty():
+                print("Stack is Empty")
+            else:
+                print("Stack items are");
+                print(s.display())
+        elif ch==4:
+            print("the top element is(peek)",s.peek());
+        else:
+            break;
+        end = time.time()
+        print("Run time of the program is",end-start)
+     
+            
+                
+        
+                          
